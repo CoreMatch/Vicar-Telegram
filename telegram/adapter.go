@@ -26,9 +26,11 @@ type Adapter struct {
 	ready    atomic.Bool
 }
 type user struct {
-	ID       int64
-	Username string
-	Bot      bool `json:"is_bot"`
+	ID        int64
+	Username  string
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
+	Bot       bool   `json:"is_bot"`
 }
 type message struct {
 	ID   int64 `json:"message_id"`
@@ -87,6 +89,10 @@ func (a *Adapter) event(u update) (bridge.Event, bool) {
 		}
 		e.ID = number(m.ID)
 		e.Sender = number(m.From.ID)
+		e.SenderName = strings.TrimSpace(m.From.FirstName + " " + m.From.LastName)
+		if e.SenderName == "" {
+			e.SenderName = m.From.Username
+		}
 		text := strings.TrimLeft(m.Text, " \t")
 		end := strings.IndexAny(text, " \t")
 		if end < 0 {

@@ -1,9 +1,14 @@
 {
-  "port": 8363,
+  "port": 2805,
   "database": "vicar-telegram.sqlite",
   "source": "urn:vicar:telegram",
   "telegram": { "tokenEnv": "TELEGRAM_BOT_TOKEN" },
-  "portalChat": { "url": "https://samuelcheston.com/api/chat", "destinations": ["community"] },
+  "portalChat": {
+    "url": "https://samuelcheston.com/api/chat",
+    "destinations": ["community"],
+    "redisURLEnv": "VICAR_PORTAL_REDIS_URL",
+    "summaryTokenEnv": "VICAR_PORTAL_SUMMARY_TOKEN"
+  },
   "accounts": {
     "panelURL": "https://armorial.example.com/vicar",
     "armorialURL": "http://127.0.0.1:2778",
@@ -12,13 +17,13 @@
   },
   "services": {
     "mc": {
-      "commandURL": "http://127.0.0.1:8361/v1/commands",
+      "commandURL": "http://127.0.0.1:2803/v1/commands",
       "commandTokenEnv": "TELEGRAM_MC_COMMAND_TOKEN",
       "producerTokenEnv": "TELEGRAM_MC_PRODUCER_TOKEN",
       "destinations": ["community"]
     },
     "ha": {
-      "commandURL": "http://127.0.0.1:8362/v1/commands",
+      "commandURL": "http://127.0.0.1:2804/v1/commands",
       "commandTokenEnv": "TELEGRAM_HA_COMMAND_TOKEN",
       "producerTokenEnv": "TELEGRAM_HA_PRODUCER_TOKEN",
       "destinations": ["community"]

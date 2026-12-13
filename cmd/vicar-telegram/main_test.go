@@ -32,7 +32,7 @@ func TestGroupCommandThroughBridge(t *testing.T) {
 	}
 	dir := t.TempDir()
 	file := filepath.Join(dir, "bridge.json")
-	body := strings.NewReplacer("8363", strconv.Itoa(port), "vicar-telegram.sqlite", filepath.Join(dir, "bridge.sqlite")).Replace(string(config))
+	body := strings.NewReplacer("2805", strconv.Itoa(port), "vicar-telegram.sqlite", filepath.Join(dir, "bridge.sqlite")).Replace(string(config))
 	if err := os.WriteFile(file, []byte(body), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -40,6 +40,8 @@ func TestGroupCommandThroughBridge(t *testing.T) {
 		t.Setenv(key, strings.Repeat(string(rune('a'+i)), 32))
 	}
 	t.Setenv("TELEGRAM_CHAT_ID", "-3")
+	t.Setenv("VICAR_PORTAL_REDIS_URL", "redis://127.0.0.1:1/0")
+	t.Setenv("VICAR_PORTAL_SUMMARY_TOKEN", strings.Repeat("s", 32))
 	t.Setenv("VICAR_EXTRA_CA_CERTS", "")
 	t.Setenv("NODE_EXTRA_CA_CERTS", "")
 	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
@@ -63,7 +65,7 @@ func TestGroupCommandThroughBridge(t *testing.T) {
  {"update_id":3,"message":{"message_id":11,"chat":{"id":-3,"type":"group"},"from":{"id":5},"text":"/mc@VicarBot status"}}]}`
 		case "commands":
 			commands.Add(1)
-			if r.URL.Port() != "8361" || r.Header.Get("Authorization") != "Bearer "+os.Getenv("TELEGRAM_MC_COMMAND_TOKEN") {
+			if r.URL.Port() != "2803" || r.Header.Get("Authorization") != "Bearer "+os.Getenv("TELEGRAM_MC_COMMAND_TOKEN") {
 				t.Error("wrong route")
 			}
 			result = `{"success":true,"data":{"reply":{"text":"online"}}}`
